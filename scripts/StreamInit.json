@@ -1,0 +1,107 @@
+{
+  "contractName": "StreamInit",
+  "constructorInputs": [
+    {
+      "name": "sender",
+      "type": "bytes20"
+    },
+    {
+      "name": "recipient",
+      "type": "bytes20"
+    },
+    {
+      "name": "amount",
+      "type": "int"
+    },
+    {
+      "name": "rate",
+      "type": "int"
+    },
+    {
+      "name": "isActive",
+      "type": "bool"
+    },
+    {
+      "name": "streamId",
+      "type": "bytes32"
+    }
+  ],
+  "abi": [
+    {
+      "name": "initialize",
+      "inputs": [
+        {
+          "name": "senderPubKey",
+          "type": "pubkey"
+        },
+        {
+          "name": "senderSig",
+          "type": "sig"
+        }
+      ]
+    },
+    {
+      "name": "cancel",
+      "inputs": [
+        {
+          "name": "senderPubKey",
+          "type": "pubkey"
+        },
+        {
+          "name": "senderSig",
+          "type": "sig"
+        }
+      ]
+    }
+  ],
+  "bytecode": "OP_6 OP_PICK OP_0 OP_NUMEQUAL OP_IF OP_7 OP_PICK OP_HASH160 OP_EQUALVERIFY OP_7 OP_ROLL OP_7 OP_ROLL OP_CHECKSIGVERIFY OP_SWAP OP_0 OP_GREATERTHAN OP_VERIFY OP_SWAP OP_0 OP_GREATERTHAN OP_VERIFY OP_SWAP OP_VERIFY OP_SIZE OP_NIP 14 OP_NUMEQUALVERIFY OP_SIZE OP_NIP 20 OP_NUMEQUAL OP_NIP OP_ELSE OP_6 OP_ROLL OP_1 OP_NUMEQUALVERIFY OP_6 OP_PICK OP_HASH160 OP_EQUALVERIFY OP_6 OP_ROLL OP_6 OP_ROLL OP_CHECKSIGVERIFY OP_2DROP OP_2DROP OP_DROP OP_1 OP_ENDIF",
+  "source": "pragma cashscript ^0.12.0;\r\n\r\n/**\r\n * StreamInit - Stream Initialization Contract\r\n * Simplified version for CashScript 0.12 compatibility\r\n */\r\n\r\ncontract StreamInit(\r\n    bytes20 sender,\r\n    bytes20 recipient,\r\n    int amount,\r\n    int rate,\r\n    bool isActive,\r\n    bytes32 streamId\r\n) {\r\n    function initialize(pubkey senderPubKey, sig senderSig) {\r\n        require(hash160(senderPubKey) == sender);\r\n        require(checkSig(senderSig, senderPubKey));\r\n        require(amount > 0);\r\n        require(rate > 0);\r\n        require(isActive);\r\n        require(recipient.length == 20);\r\n        require(streamId.length == 32);\r\n    }\r\n    \r\n    function cancel(pubkey senderPubKey, sig senderSig) {\r\n        require(hash160(senderPubKey) == sender);\r\n        require(checkSig(senderSig, senderPubKey));\r\n    }\r\n}\r\n",
+  "debug": {
+    "bytecode": "5679009c635779a988577a577aad7c00a0697c00a0697c69827701149d827701209c7767567a519d5679a988567a567aad6d6d755168",
+    "sourceMap": "16:4:24:5;;;;;17:24:17:36;;:16::37:1;:8::49;18:25:18:34:0;;:36::48;;:8::51:1;19:16:19:22:0;:25::26;:16:::1;:8::28;20:16:20:20:0;:23::24;:16:::1;:8::26;21:16:21:24:0;:8::26:1;22:16:22:32;;:36::38:0;:8::40:1;23:16:23:31;;:35::37:0;:8::39:1;16:4:24:5;;26::29::0;;;;27:24:27:36;;:16::37:1;:8::49;28:25:28:34:0;;:36::48;;:8::51:1;26:4:29:5;;;;8:0:30:1",
+    "logs": [],
+    "requires": [
+      {
+        "ip": 14,
+        "line": 17
+      },
+      {
+        "ip": 19,
+        "line": 18
+      },
+      {
+        "ip": 23,
+        "line": 19
+      },
+      {
+        "ip": 27,
+        "line": 20
+      },
+      {
+        "ip": 29,
+        "line": 21
+      },
+      {
+        "ip": 33,
+        "line": 22
+      },
+      {
+        "ip": 38,
+        "line": 23
+      },
+      {
+        "ip": 47,
+        "line": 27
+      },
+      {
+        "ip": 52,
+        "line": 28
+      }
+    ]
+  },
+  "compiler": {
+    "name": "cashc",
+    "version": "0.12.0"
+  },
+  "updatedAt": "2025-11-22T07:33:24.816Z"
+}

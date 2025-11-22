@@ -1,0 +1,30 @@
+pragma cashscript ^0.12.0;
+
+/**
+ * StreamInit - Stream Initialization Contract
+ * Simplified version for CashScript 0.12 compatibility
+ */
+
+contract StreamInit(
+    bytes20 sender,
+    bytes20 recipient,
+    int amount,
+    int rate,
+    bool isActive,
+    bytes32 streamId
+) {
+    function initialize(pubkey senderPubKey, sig senderSig) {
+        require(hash160(senderPubKey) == sender);
+        require(checkSig(senderSig, senderPubKey));
+        require(amount > 0);
+        require(rate > 0);
+        require(isActive);
+        require(recipient.length == 20);
+        require(streamId.length == 32);
+    }
+    
+    function cancel(pubkey senderPubKey, sig senderSig) {
+        require(hash160(senderPubKey) == sender);
+        require(checkSig(senderSig, senderPubKey));
+    }
+}

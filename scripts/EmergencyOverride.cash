@@ -1,0 +1,31 @@
+pragma cashscript ^0.12.0;
+
+/**
+ * EmergencyOverride - P2S Safety Override
+ * Simplified version for CashScript 0.12 compatibility
+ */
+
+contract EmergencyOverride(
+    bytes20 recipient,
+    bytes20 sender,
+    bytes20 emergencyKey,
+    int remainingAmount,
+    bool isEmergency,
+    bytes32 streamId
+) {
+    function override(pubkey emergencyPubKey, sig emergencySig, bytes20 newRecipient) {
+        require(hash160(emergencyPubKey) == emergencyKey);
+        require(checkSig(emergencySig, emergencyPubKey));
+        require(!isEmergency);
+        require(remainingAmount > 0);
+        require(recipient.length == 20);
+        require(sender.length == 20);
+        require(newRecipient.length == 20);
+        require(streamId.length == 32);
+    }
+    
+    function killSwitch(pubkey emergencyPubKey, sig emergencySig) {
+        require(hash160(emergencyPubKey) == emergencyKey);
+        require(checkSig(emergencySig, emergencyPubKey));
+    }
+}

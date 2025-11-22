@@ -1,0 +1,28 @@
+pragma cashscript ^0.12.0;
+
+/**
+ * StreamWithdraw - Conditional Withdrawal Contract
+ * Simplified version for CashScript 0.12 compatibility
+ */
+
+contract StreamWithdraw(
+    bytes20 recipient,
+    bytes20 sender,
+    int rate,
+    int lastClaim,
+    bool isActive,
+    bool isPaused,
+    bytes32 streamId
+) {
+    function claim(pubkey recipientPubKey, sig recipientSig, int currentTime, int claimAmount) {
+        require(hash160(recipientPubKey) == recipient);
+        require(checkSig(recipientSig, recipientPubKey));
+        require(isActive);
+        require(!isPaused);
+        require(currentTime > lastClaim);
+        require(claimAmount > 0);
+        require(claimAmount <= rate * (currentTime - lastClaim));
+        require(sender.length == 20);
+        require(streamId.length == 32);
+    }
+}

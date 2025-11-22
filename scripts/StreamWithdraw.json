@@ -1,0 +1,106 @@
+{
+  "contractName": "StreamWithdraw",
+  "constructorInputs": [
+    {
+      "name": "recipient",
+      "type": "bytes20"
+    },
+    {
+      "name": "sender",
+      "type": "bytes20"
+    },
+    {
+      "name": "rate",
+      "type": "int"
+    },
+    {
+      "name": "lastClaim",
+      "type": "int"
+    },
+    {
+      "name": "isActive",
+      "type": "bool"
+    },
+    {
+      "name": "isPaused",
+      "type": "bool"
+    },
+    {
+      "name": "streamId",
+      "type": "bytes32"
+    }
+  ],
+  "abi": [
+    {
+      "name": "claim",
+      "inputs": [
+        {
+          "name": "recipientPubKey",
+          "type": "pubkey"
+        },
+        {
+          "name": "recipientSig",
+          "type": "sig"
+        },
+        {
+          "name": "currentTime",
+          "type": "int"
+        },
+        {
+          "name": "claimAmount",
+          "type": "int"
+        }
+      ]
+    }
+  ],
+  "bytecode": "OP_7 OP_PICK OP_HASH160 OP_EQUALVERIFY OP_7 OP_ROLL OP_7 OP_ROLL OP_CHECKSIGVERIFY OP_3 OP_ROLL OP_VERIFY OP_3 OP_ROLL OP_NOT OP_VERIFY OP_4 OP_PICK OP_3 OP_PICK OP_GREATERTHAN OP_VERIFY OP_5 OP_PICK OP_0 OP_GREATERTHAN OP_VERIFY OP_5 OP_ROLL OP_ROT OP_5 OP_ROLL OP_4 OP_ROLL OP_SUB OP_MUL OP_LESSTHANOREQUAL OP_VERIFY OP_SIZE OP_NIP 14 OP_NUMEQUALVERIFY OP_SIZE OP_NIP 20 OP_NUMEQUAL",
+  "source": "pragma cashscript ^0.12.0;\r\n\r\n/**\r\n * StreamWithdraw - Conditional Withdrawal Contract\r\n * Simplified version for CashScript 0.12 compatibility\r\n */\r\n\r\ncontract StreamWithdraw(\r\n    bytes20 recipient,\r\n    bytes20 sender,\r\n    int rate,\r\n    int lastClaim,\r\n    bool isActive,\r\n    bool isPaused,\r\n    bytes32 streamId\r\n) {\r\n    function claim(pubkey recipientPubKey, sig recipientSig, int currentTime, int claimAmount) {\r\n        require(hash160(recipientPubKey) == recipient);\r\n        require(checkSig(recipientSig, recipientPubKey));\r\n        require(isActive);\r\n        require(!isPaused);\r\n        require(currentTime > lastClaim);\r\n        require(claimAmount > 0);\r\n        require(claimAmount <= rate * (currentTime - lastClaim));\r\n        require(sender.length == 20);\r\n        require(streamId.length == 32);\r\n    }\r\n}\r\n",
+  "debug": {
+    "bytecode": "5779a988577a577aad537a69537a916954795379a069557900a069557a7b557a547a9495a169827701149d827701209c",
+    "sourceMap": "18:24:18:39;;:16::40:1;:8::55;19:25:19:37:0;;:39::54;;:8::57:1;20:16:20:24:0;;:8::26:1;21:17:21:25:0;;:16:::1;:8::27;22:16:22::0;;:30::39;;:16:::1;:8::41;23:16:23:27:0;;:30::31;:16:::1;:8::33;24:16:24:27:0;;:31::35;:39::50;;:53::62;;:39:::1;:31::63;:16;:8::65;25:16:25:29;;:33::35:0;:8::37:1;26:16:26:31;;:35::37:0;:8::39:1",
+    "logs": [],
+    "requires": [
+      {
+        "ip": 10,
+        "line": 18
+      },
+      {
+        "ip": 15,
+        "line": 19
+      },
+      {
+        "ip": 18,
+        "line": 20
+      },
+      {
+        "ip": 22,
+        "line": 21
+      },
+      {
+        "ip": 28,
+        "line": 22
+      },
+      {
+        "ip": 33,
+        "line": 23
+      },
+      {
+        "ip": 44,
+        "line": 24
+      },
+      {
+        "ip": 48,
+        "line": 25
+      },
+      {
+        "ip": 53,
+        "line": 26
+      }
+    ]
+  },
+  "compiler": {
+    "name": "cashc",
+    "version": "0.12.0"
+  },
+  "updatedAt": "2025-11-22T07:33:26.640Z"
+}

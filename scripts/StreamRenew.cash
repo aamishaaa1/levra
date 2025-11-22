@@ -1,0 +1,35 @@
+pragma cashscript ^0.12.0;
+
+/**
+ * StreamRenew - Loop-based UTXO Renewal
+ * Simplified version for CashScript 0.12 compatibility
+ */
+
+contract StreamRenew(
+    bytes20 recipient,
+    bytes20 sender,
+    int rate,
+    int loopCounter,
+    int remainingAmount,
+    bool isActive,
+    bool isPaused,
+    bytes32 streamId
+) {
+    function renewLoop(pubkey recipientPubKey, sig recipientSig, int claimAmount, int newLoopCounter) {
+        require(hash160(recipientPubKey) == recipient);
+        require(checkSig(recipientSig, recipientPubKey));
+        require(newLoopCounter == loopCounter + 1);
+        require(isActive);
+        require(!isPaused);
+        require(claimAmount > 0);
+        require(claimAmount <= remainingAmount);
+        require(claimAmount <= rate * 1000);
+        require(sender.length == 20);
+        require(streamId.length == 32);
+    }
+    
+    function terminateLoop(pubkey senderPubKey, sig senderSig) {
+        require(hash160(senderPubKey) == sender);
+        require(checkSig(senderSig, senderPubKey));
+    }
+}

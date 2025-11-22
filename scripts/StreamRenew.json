@@ -1,0 +1,135 @@
+{
+  "contractName": "StreamRenew",
+  "constructorInputs": [
+    {
+      "name": "recipient",
+      "type": "bytes20"
+    },
+    {
+      "name": "sender",
+      "type": "bytes20"
+    },
+    {
+      "name": "rate",
+      "type": "int"
+    },
+    {
+      "name": "loopCounter",
+      "type": "int"
+    },
+    {
+      "name": "remainingAmount",
+      "type": "int"
+    },
+    {
+      "name": "isActive",
+      "type": "bool"
+    },
+    {
+      "name": "isPaused",
+      "type": "bool"
+    },
+    {
+      "name": "streamId",
+      "type": "bytes32"
+    }
+  ],
+  "abi": [
+    {
+      "name": "renewLoop",
+      "inputs": [
+        {
+          "name": "recipientPubKey",
+          "type": "pubkey"
+        },
+        {
+          "name": "recipientSig",
+          "type": "sig"
+        },
+        {
+          "name": "claimAmount",
+          "type": "int"
+        },
+        {
+          "name": "newLoopCounter",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "terminateLoop",
+      "inputs": [
+        {
+          "name": "senderPubKey",
+          "type": "pubkey"
+        },
+        {
+          "name": "senderSig",
+          "type": "sig"
+        }
+      ]
+    }
+  ],
+  "bytecode": "OP_8 OP_PICK OP_0 OP_NUMEQUAL OP_IF OP_9 OP_PICK OP_HASH160 OP_EQUALVERIFY OP_9 OP_ROLL OP_9 OP_ROLL OP_CHECKSIGVERIFY OP_9 OP_ROLL OP_3 OP_ROLL OP_1ADD OP_NUMEQUALVERIFY OP_3 OP_ROLL OP_VERIFY OP_3 OP_ROLL OP_NOT OP_VERIFY OP_5 OP_PICK OP_0 OP_GREATERTHAN OP_VERIFY OP_5 OP_PICK OP_3 OP_ROLL OP_LESSTHANOREQUAL OP_VERIFY OP_4 OP_ROLL OP_ROT e803 OP_MUL OP_LESSTHANOREQUAL OP_VERIFY OP_SIZE OP_NIP 14 OP_NUMEQUALVERIFY OP_SIZE OP_NIP 20 OP_NUMEQUAL OP_NIP OP_ELSE OP_8 OP_ROLL OP_1 OP_NUMEQUALVERIFY OP_8 OP_PICK OP_HASH160 OP_ROT OP_EQUALVERIFY OP_8 OP_ROLL OP_8 OP_ROLL OP_CHECKSIGVERIFY OP_2DROP OP_2DROP OP_2DROP OP_DROP OP_1 OP_ENDIF",
+  "source": "pragma cashscript ^0.12.0;\r\n\r\n/**\r\n * StreamRenew - Loop-based UTXO Renewal\r\n * Simplified version for CashScript 0.12 compatibility\r\n */\r\n\r\ncontract StreamRenew(\r\n    bytes20 recipient,\r\n    bytes20 sender,\r\n    int rate,\r\n    int loopCounter,\r\n    int remainingAmount,\r\n    bool isActive,\r\n    bool isPaused,\r\n    bytes32 streamId\r\n) {\r\n    function renewLoop(pubkey recipientPubKey, sig recipientSig, int claimAmount, int newLoopCounter) {\r\n        require(hash160(recipientPubKey) == recipient);\r\n        require(checkSig(recipientSig, recipientPubKey));\r\n        require(newLoopCounter == loopCounter + 1);\r\n        require(isActive);\r\n        require(!isPaused);\r\n        require(claimAmount > 0);\r\n        require(claimAmount <= remainingAmount);\r\n        require(claimAmount <= rate * 1000);\r\n        require(sender.length == 20);\r\n        require(streamId.length == 32);\r\n    }\r\n    \r\n    function terminateLoop(pubkey senderPubKey, sig senderSig) {\r\n        require(hash160(senderPubKey) == sender);\r\n        require(checkSig(senderSig, senderPubKey));\r\n    }\r\n}\r\n",
+  "debug": {
+    "bytecode": "5879009c635979a988597a597aad597a537a8b9d537a69537a9169557900a0695579537aa169547a7b02e80395a169827701149d827701209c7767587a519d5879a97b88587a587aad6d6d6d755168",
+    "sourceMap": "18:4:29:5;;;;;19:24:19:39;;:16::40:1;:8::55;20:25:20:37:0;;:39::54;;:8::57:1;21:16:21:30:0;;:34::45;;:::49:1;:8::51;22:16:22:24:0;;:8::26:1;23:17:23:25:0;;:16:::1;:8::27;24:16:24::0;;:30::31;:16:::1;:8::33;25:16:25:27:0;;:31::46;;:16:::1;:8::48;26:16:26:27:0;;:31::35;:38::42;:31:::1;:16;:8::44;27:16:27:29;;:33::35:0;:8::37:1;28:16:28:31;;:35::37:0;:8::39:1;18:4:29:5;;31::34::0;;;;32:24:32:36;;:16::37:1;:41::47:0;:8::49:1;33:25:33:34:0;;:36::48;;:8::51:1;31:4:34:5;;;;;8:0:35:1",
+    "logs": [],
+    "requires": [
+      {
+        "ip": 16,
+        "line": 19
+      },
+      {
+        "ip": 21,
+        "line": 20
+      },
+      {
+        "ip": 27,
+        "line": 21
+      },
+      {
+        "ip": 30,
+        "line": 22
+      },
+      {
+        "ip": 34,
+        "line": 23
+      },
+      {
+        "ip": 39,
+        "line": 24
+      },
+      {
+        "ip": 45,
+        "line": 25
+      },
+      {
+        "ip": 52,
+        "line": 26
+      },
+      {
+        "ip": 56,
+        "line": 27
+      },
+      {
+        "ip": 61,
+        "line": 28
+      },
+      {
+        "ip": 71,
+        "line": 32
+      },
+      {
+        "ip": 76,
+        "line": 33
+      }
+    ]
+  },
+  "compiler": {
+    "name": "cashc",
+    "version": "0.12.0"
+  },
+  "updatedAt": "2025-11-22T07:33:28.494Z"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "levra-contracts",
+  "version": "1.0.0",
+  "description": "Programmable Money Streams on Bitcoin Cash using Layla CHIPs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "build": "tsc",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "example": "ts-node examples/complete-example.ts",
+    "compile": "node scripts/deploy-simple.js",
+    "deploy": "npm run compile && node scripts/generate-addresses.mjs",
+    "lint": "eslint . --ext .ts",
+    "clean": "rm -rf dist",
+    "verify": "npm run build && npm test"
+  },
+  "keywords": [
+    "bitcoin-cash",
+    "bch",
+    "smart-contracts",
+    "payment-streams",
+    "layla-chips",
+    "loops",
+    "p2s",
+    "functions",
+    "bitwise"
+  ],
+  "author": "Levra Team",
+  "license": "MIT",
+  "dependencies": {
+    "@bitauth/libauth": "^3.1.0-next.8",
+    "bitcore-lib-cash": "^10.10.5",
+    "cashscript": "^0.12.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/node": "^24.10.1",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "cashc": "^0.12.0",
+    "eslint": "^8.0.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.4.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

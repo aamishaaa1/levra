@@ -1,0 +1,30 @@
+{
+  "network": "chipnet",
+  "timestamp": "2025-11-22T07:33:30.361Z",
+  "contracts": [
+    {
+      "name": "StreamInit",
+      "artifact": "D:\\hackathoon\\levra\\contracts\\scripts\\StreamInit.json",
+      "bytecodeLength": 452,
+      "abiLength": 2
+    },
+    {
+      "name": "StreamWithdraw",
+      "artifact": "D:\\hackathoon\\levra\\contracts\\scripts\\StreamWithdraw.json",
+      "bytecodeLength": 384,
+      "abiLength": 1
+    },
+    {
+      "name": "StreamRenew",
+      "artifact": "D:\\hackathoon\\levra\\contracts\\scripts\\StreamRenew.json",
+      "bytecodeLength": 638,
+      "abiLength": 2
+    },
+    {
+      "name": "EmergencyOverride",
+      "artifact": "D:\\hackathoon\\levra\\contracts\\scripts\\EmergencyOverride.json",
+      "bytecodeLength": 530,
+      "abiLength": 2
+    }
+  ]
+}

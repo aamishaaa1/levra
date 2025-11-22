@@ -1,0 +1,115 @@
+{
+  "contractName": "EmergencyOverride",
+  "constructorInputs": [
+    {
+      "name": "recipient",
+      "type": "bytes20"
+    },
+    {
+      "name": "sender",
+      "type": "bytes20"
+    },
+    {
+      "name": "emergencyKey",
+      "type": "bytes20"
+    },
+    {
+      "name": "remainingAmount",
+      "type": "int"
+    },
+    {
+      "name": "isEmergency",
+      "type": "bool"
+    },
+    {
+      "name": "streamId",
+      "type": "bytes32"
+    }
+  ],
+  "abi": [
+    {
+      "name": "override",
+      "inputs": [
+        {
+          "name": "emergencyPubKey",
+          "type": "pubkey"
+        },
+        {
+          "name": "emergencySig",
+          "type": "sig"
+        },
+        {
+          "name": "newRecipient",
+          "type": "bytes20"
+        }
+      ]
+    },
+    {
+      "name": "killSwitch",
+      "inputs": [
+        {
+          "name": "emergencyPubKey",
+          "type": "pubkey"
+        },
+        {
+          "name": "emergencySig",
+          "type": "sig"
+        }
+      ]
+    }
+  ],
+  "bytecode": "OP_6 OP_PICK OP_0 OP_NUMEQUAL OP_IF OP_7 OP_PICK OP_HASH160 OP_3 OP_ROLL OP_EQUALVERIFY OP_7 OP_ROLL OP_7 OP_ROLL OP_CHECKSIGVERIFY OP_3 OP_ROLL OP_NOT OP_VERIFY OP_ROT OP_0 OP_GREATERTHAN OP_VERIFY OP_SIZE OP_NIP 14 OP_NUMEQUALVERIFY OP_SIZE OP_NIP 14 OP_NUMEQUALVERIFY OP_ROT OP_SIZE OP_NIP 14 OP_NUMEQUALVERIFY OP_SIZE OP_NIP 20 OP_NUMEQUAL OP_NIP OP_ELSE OP_6 OP_ROLL OP_1 OP_NUMEQUALVERIFY OP_6 OP_PICK OP_HASH160 OP_3 OP_ROLL OP_EQUALVERIFY OP_6 OP_ROLL OP_6 OP_ROLL OP_CHECKSIGVERIFY OP_2DROP OP_2DROP OP_DROP OP_1 OP_ENDIF",
+  "source": "pragma cashscript ^0.12.0;\r\n\r\n/**\r\n * EmergencyOverride - P2S Safety Override\r\n * Simplified version for CashScript 0.12 compatibility\r\n */\r\n\r\ncontract EmergencyOverride(\r\n    bytes20 recipient,\r\n    bytes20 sender,\r\n    bytes20 emergencyKey,\r\n    int remainingAmount,\r\n    bool isEmergency,\r\n    bytes32 streamId\r\n) {\r\n    function override(pubkey emergencyPubKey, sig emergencySig, bytes20 newRecipient) {\r\n        require(hash160(emergencyPubKey) == emergencyKey);\r\n        require(checkSig(emergencySig, emergencyPubKey));\r\n        require(!isEmergency);\r\n        require(remainingAmount > 0);\r\n        require(recipient.length == 20);\r\n        require(sender.length == 20);\r\n        require(newRecipient.length == 20);\r\n        require(streamId.length == 32);\r\n    }\r\n    \r\n    function killSwitch(pubkey emergencyPubKey, sig emergencySig) {\r\n        require(hash160(emergencyPubKey) == emergencyKey);\r\n        require(checkSig(emergencySig, emergencyPubKey));\r\n    }\r\n}\r\n",
+  "debug": {
+    "bytecode": "5679009c635779a9537a88577a577aad537a91697b00a069827701149d827701149d7b827701149d827701209c7767567a519d5679a9537a88567a567aad6d6d755168",
+    "sourceMap": "16:4:25:5;;;;;17:24:17:39;;:16::40:1;:44::56:0;;:8::58:1;18:25:18:37:0;;:39::54;;:8::57:1;19:17:19:28:0;;:16:::1;:8::30;20:16:20:31:0;:34::35;:16:::1;:8::37;21:16:21:32;;:36::38:0;:8::40:1;22:16:22:29;;:33::35:0;:8::37:1;23:16:23:28:0;:::35:1;;:39::41:0;:8::43:1;24:16:24:31;;:35::37:0;:8::39:1;16:4:25:5;;27::30::0;;;;28:24:28:39;;:16::40:1;:44::56:0;;:8::58:1;29:25:29:37:0;;:39::54;;:8::57:1;27:4:30:5;;;;8:0:31:1",
+    "logs": [],
+    "requires": [
+      {
+        "ip": 16,
+        "line": 17
+      },
+      {
+        "ip": 21,
+        "line": 18
+      },
+      {
+        "ip": 25,
+        "line": 19
+      },
+      {
+        "ip": 29,
+        "line": 20
+      },
+      {
+        "ip": 33,
+        "line": 21
+      },
+      {
+        "ip": 37,
+        "line": 22
+      },
+      {
+        "ip": 42,
+        "line": 23
+      },
+      {
+        "ip": 47,
+        "line": 24
+      },
+      {
+        "ip": 58,
+        "line": 28
+      },
+      {
+        "ip": 63,
+        "line": 29
+      }
+    ]
+  },
+  "compiler": {
+    "name": "cashc",
+    "version": "0.12.0"
+  },
+  "updatedAt": "2025-11-22T07:33:30.311Z"
+}
